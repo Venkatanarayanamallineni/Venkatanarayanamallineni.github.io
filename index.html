@@ -559,6 +559,109 @@ h2 em,h3 em{font-style:normal}
 .role{color:#8a7f6e}
 .hello>span:first-child{white-space:nowrap}
 .stage-text h1.hello em.nm{display:inline}
+
+/* project pages: one format everywhere, text and picture side by side */
+#cfBody{grid-template-columns:minmax(0,1fr)!important}
+#cfBody>*{grid-column:1/-1!important}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,80px);align-items:center;padding:clamp(36px,6vh,72px) 0;border-top:1px solid rgba(255,255,255,.07)}
+.row.flip .vis{order:-1}
+.row.full{grid-template-columns:minmax(0,1fr)}
+.row.full .txt{max-width:880px}
+.row .txt{display:grid;gap:14px;align-content:center}
+.row .n{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.row h4{margin:0;font:700 clamp(24px,2.8vw,40px)/1.08 var(--display);letter-spacing:-.035em;color:#f4f1ea}
+.row p{margin:0;font-size:17px;line-height:1.6;color:#c3bdb4}
+.row .myrole{font-size:15px;color:#a9a39a}
+.row .myrole b{display:block;margin-bottom:2px;font:500 11px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.row .vis>figure,.row .vis>.chatwin,.row .vis>.diag{margin:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px rgba(0,0,0,.65)}
+.row .vis img{display:block;width:100%;height:auto}
+.row .vis>figure.story{max-height:72vh;overflow:auto;overscroll-behavior:contain}
+.row .vis .bignums{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row .vis{display:grid;gap:var(--s2)}
+.row .steps3{margin-top:4px}
+.row details.tested{margin-top:4px}
+@media (max-width:900px){.row,.row.full{grid-template-columns:minmax(0,1fr)}.row.flip .vis{order:0}}
+@media (max-width:700px){body.cf-open .setu,body.cf-open .bub{display:none}}
+
+/* flip book: the top page lifts, curls over the spiral and drops behind */
+.nb{perspective:1100px}
+.nb .leaf{position:absolute;left:0;right:0;top:22px;bottom:0;z-index:3;transform-style:preserve-3d;transform-origin:50% 0}
+.nb .leaf .pg{top:0}
+.nb .leaf .pg.top{transform:translateZ(.5px)}
+.nb .leaf .pg.back{transform:rotateX(180deg) translateZ(.5px);background:linear-gradient(0deg,#0f0c0a,#1a1611);border:1px solid #3a3024}
+.nb .leaf .pg.top::after,.nb .pg.under::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0}
+.nb .leaf .pg.top::after{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
+.nb .pg.under::after{background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
+.nb .leaf.turn{animation:pageturn .95s cubic-bezier(.45,.05,.3,1) forwards}
+.nb .leaf.turn .pg.top::after{animation:pageshade .95s ease forwards}
+.nb.turning .pg.under::after{animation:undershade .95s ease forwards}
+@keyframes pageturn{0%{transform:rotateX(0)}12%{transform:rotateX(-14deg)}60%{transform:rotateX(-180deg)}100%{transform:rotateX(-250deg)}}
+.nb .leaf.turn>.pg{animation:leaffade .95s ease forwards}
+@keyframes leaffade{0%,62%{opacity:1}100%{opacity:0}}
+.nb .leaf>.pg{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@keyframes pageshade{0%{opacity:0}45%{opacity:1}100%{opacity:1}}
+@keyframes undershade{0%{opacity:1}60%{opacity:.25}100%{opacity:0}}
+.nb .top.flip{transform:none;transition:none}
+
+/* path: dotted track, gold line drawn by the scroll */
+#orbitProg{fill:none;stroke:#e3b04b;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px rgba(227,176,75,.55))}
+#orbitHead{fill:#f1d27a;filter:drop-shadow(0 0 8px rgba(241,210,122,.9));transition:opacity .2s}
+.stops li{opacity:.38;transition:opacity .45s ease}
+.stops li.reached{opacity:1}
+.stops .dot{transition:background .35s,border-color .35s,box-shadow .35s}
+.stops li.reached .dot{background:#e3b04b;border-color:#e3b04b;box-shadow:0 0 0 5px rgba(227,176,75,.15),0 0 16px rgba(227,176,75,.5)}
+.stops b{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
+@media (prefers-reduced-motion:reduce){.stops li{opacity:1}}
+
+/* Setu: legs out when he sits (on the notebook, or on his seat) */
+.setu .legs{opacity:0;transition:opacity .25s}
+.setu.sit .legs{opacity:1}
+.setu .leg{transform-box:fill-box;transform-origin:50% 0}
+@media (prefers-reduced-motion:no-preference){
+  .setu.sit .leg.l{animation:kick 1.3s ease-in-out infinite alternate}
+  .setu.sit .leg.r{animation:kick 1.3s ease-in-out -.65s infinite alternate}
+}
+@keyframes kick{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+.setu::after{content:"";position:absolute;left:-6px;right:-6px;bottom:8px;height:7px;border-radius:5px;background:linear-gradient(180deg,#3a3326,#1d1914);box-shadow:0 6px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .25s;z-index:-1}
+.setu.seat::after{opacity:1}
+
+/* more room between the big numbers */
+.ledger.facts{gap:0 clamp(28px,4vw,64px);padding:var(--s3) 0}
+.facts button{padding:var(--s4) var(--s3) var(--s4) 0;flex:1 1 220px}
+.facts button+button{border-left:1px solid rgba(255,255,255,.06);padding-left:clamp(20px,2.5vw,36px)}
+@media (max-width:700px){.facts button+button{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.06)}}
+
+/* path: calmer gold */
+#orbitProg{stroke:rgba(227,176,75,.55);stroke-width:1.6;filter:none}
+#orbitHead{fill:rgba(241,210,122,.85);filter:drop-shadow(0 0 5px rgba(241,210,122,.45))}
+.stops li.reached .dot{background:#b98c3a;border-color:#b98c3a;box-shadow:0 0 0 4px rgba(227,176,75,.08)}
+.stops li{opacity:calc(var(--fade,1)*.38)}
+.stops li.reached{opacity:calc(var(--fade,1)*.92)}
+
+/* name takes the color of the notebook page */
+@property --nc{syntax:'<color>';inherits:true;initial-value:#e3b04b}
+.stage-text{--nc:#e3b04b;transition:--nc .9s ease}
+.hello .nm{background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 65%,#fff) 0%,var(--nc) 55%,color-mix(in srgb,var(--nc) 65%,#000) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--nc) 22%,transparent))}
+.role i{background:var(--nc);box-shadow:0 0 12px var(--nc)}
+.role b{font-weight:500;color:var(--nc);transition:color .9s}
+
+/* flip: slower turn */
+.nb .leaf.turn{animation-duration:1.6s}
+.nb .leaf.turn>.pg{animation-duration:1.6s}
+.nb .leaf.turn .pg.top::after{animation-duration:1.6s}
+.nb.turning .pg.under::after{animation-duration:1.6s}
+
+/* scroll fade: text dims away at the top, fades in from the bottom */
+.fade{opacity:var(--fade,1);transition:opacity .12s linear}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1!important}}
+
+/* Setu feet: two lines, cardinal shoes */
+.setu .leg path:nth-child(2){display:none}
+.ledger.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.facts button{flex:none;padding-right:clamp(16px,2vw,28px)}
+@media (max-width:1000px){.ledger.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts button:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:560px){.ledger.facts{grid-template-columns:1fr}.facts button{border-left:0!important;padding-left:0!important}}
+.facts b{font-size:clamp(34px,3.5vw,52px)!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -578,13 +681,13 @@ h2 em,h3 em{font-style:normal}
       </nav>
     </header>
     <div class="stage-text">
-      <span class="role"><i></i>Business + AI Analyst</span>
+      <span class="role"><i></i><b id="roleWord">Business</b> + AI Analyst</span>
       <h1 class="hello"><span>Hi, I'm <em class="nm">Venkat.</em></span><span class="dim">I work in</span></h1>
       <button class="nb" id="nb" type="button" aria-label="Flip the notebook: Business, Data, AI, Automation">
         <span class="rings" aria-hidden="true"></span>
         <span class="stack" aria-hidden="true"></span>
         <span class="pg under" aria-hidden="true"><i class="tab"></i><b></b><small></small></span>
-        <span class="pg top" aria-hidden="true"><i class="tab"></i><b></b><small></small></span>
+        <span class="leaf" aria-hidden="true"><span class="pg top"><i class="tab"></i><b></b><small></small></span><span class="pg back"></span></span>
         <span class="sr-only" id="nbWord">Business</span>
       </button>
       <div class="cta">
@@ -599,6 +702,10 @@ h2 em,h3 em{font-style:normal}
 <button class="setu" id="setu" type="button" aria-label="Setu, the rock. Press for gossip about Venkat, or drag him onto anything.">
   <svg viewBox="0 0 200 170" aria-hidden="true">
     <defs><clipPath id="setu-clip"><path d="M24 148 L18 116 L38 88 L56 56 L90 26 L128 20 L154 40 L174 70 L188 106 L184 142 L158 158 L96 162 Z"/></clipPath></defs>
+    <g class="legs">
+      <g class="leg l"><path d="M86 150 L84 192" stroke="#151A23" stroke-width="4" stroke-linecap="round"/><path d="M0 0"/><path d="M70 197 Q72 186 84 189 Q92 191 91 197 Z" fill="#C8102E" stroke="#151A23" stroke-width="3" stroke-linejoin="round"/></g>
+      <g class="leg r"><path d="M116 150 L118 192" stroke="#151A23" stroke-width="4" stroke-linecap="round"/><path d="M0 0"/><path d="M111 197 Q110 191 118 189 Q130 186 132 197 Z" fill="#C8102E" stroke="#151A23" stroke-width="3" stroke-linejoin="round"/></g>
+    </g>
     <g class="rock" stroke-linejoin="round" stroke-linecap="round">
       <path d="M24 148 L18 116 L38 88 L56 56 L90 26 L128 20 L154 40 L174 70 L188 106 L184 142 L158 158 L96 162 Z" fill="#5E6E86"/>
       <g clip-path="url(#setu-clip)">
@@ -673,7 +780,7 @@ h2 em,h3 em{font-style:normal}
       <h2 id="path-h" class="rise">Things that fly, <em>then things that make sense.</em></h2>
     </div>
     <div class="orbit">
-      <svg class="orbit-line" aria-hidden="true"><path id="orbitPath" d=""/></svg>
+      <svg class="orbit-line" aria-hidden="true"><path id="orbitPath" d=""/><path id="orbitProg" d=""/><circle id="orbitHead" r="5" cx="-20" cy="-20"/></svg>
       
       <ol class="stops">
         <li data-setu="be"><span class="dot"></span><small>Before 2022</small><b>B.Tech, Aeronautical Engineering</b><span>Started with planes and physics.</span></li>
@@ -689,10 +796,10 @@ h2 em,h3 em{font-style:normal}
     <div class="how">
       <div class="head">
         <span class="label">How I build</span>
-        <h2 id="how-h" class="rise">The tools write code. <em>The thinking is mine.</em></h2>
+        <h2 id="how-h" class="rise">I build with AI. <em>I ship what works.</em></h2>
       </div>
       <div class="skills" data-setu="tools">
-        <p class="plain">I own the problem, the requirements, the system design, the evaluation and the decisions. AI coding tools write the code. I read it, debug it and test it.</p>
+        <p class="plain">Problem, requirements, system design, evaluation, launch. I run the whole build with AI as my engineering team, and every launch ships with its own tests. Three live products and counting.</p>
         <div class="g-biz"><span class="label">Business and product</span><p class="chipset"><a class="hi" href="#path">Requirements and acceptance criteria</a><a href="#work" data-open="map">Process mapping</a><a href="#path">Stakeholder handoffs</a><a href="#path">Risk and milestone tracking</a><a href="#work" data-open="tune">Releases and store review</a><a href="#work" data-open="say2">Product decisions and trade-offs</a></p></div>
         <div class="g-ai"><span class="label">AI</span><p class="chipset"><a class="hi" href="#work" data-open="say2">Evaluation design</a><a class="hi" href="#work" data-open="say2">Model selection: cost, speed, accuracy</a><a href="#work" data-open="say2">Grounding and prompt design</a><a href="#work" data-open="say2">Guardrails and prompt-injection tests</a><a href="#work" data-open="res">AI risk and security review</a><a href="#work" data-open="say2">Human-in-the-loop design</a></p></div>
         <div class="g-data"><span class="label">Data</span><p class="chipset"><a class="hi" href="#work" data-open="ames">SQL: joins, CTEs, window functions</a><a href="#work" data-open="ames">DuckDB</a><a href="#work" data-open="ames">Python</a><a href="#work" data-open="ames">Tableau</a><a href="#work">Power BI (DAX)</a><a class="hi" href="#work" data-open="dmaic">Data validation</a></p></div>
@@ -729,104 +836,70 @@ h2 em,h3 em{font-style:normal}
 </div>
 
 <template id="case-say2">
-  <span class="label">Live · Oct 2026</span>
+  <span class="label">AI product · Live · Oct 2026</span>
   <h3 id="cf-title">say2, <em>your website, now taking questions</em></h3>
-  <figure class="media"><img loading="lazy" decoding="async" src="img/say2.webp" alt="Illustration of say2 answering a customer on the Dawn and Drizzle demo café site"></figure>
-  <dl class="prmr"><dt>Problem</dt><dd>Small shops lose customers whose questions go unanswered after hours.</dd><dt>My role</dt><dd>Solo. Product, requirements, system design, prompts, evaluation and launch. AI tools wrote the code.</dd><dt>Method</dt><dd>Whole site in the model's context instead of a search database, strict grounding rules, owner fallback. NVIDIA Nemotron on Nebius, Groq as backup.</dd><dt>Result</dt><dd>184 of 184 hard test questions right. 0 invented prices or links.</dd></dl>
-  <span class="label wide">Live demo · Dawn &amp; Drizzle, a made-up test café</span>
-  <div class="demo wide" data-demo>
-    <div class="chatwin">
-      <div class="cw-top"><i></i><b>Dawn &amp; Drizzle</b><small>say2 · usually answers in 2.7 s</small></div>
-      <div class="cw-log"></div>
-      <div class="cw-in"><span class="typing"></span><i class="caret"></i></div>
-    </div>
-    <ol class="steps3">
+  <section class="row"><div class="txt"><span class="n">01 · The problem</span><h4>The corner café has nobody at the front desk.</h4><p>Small shops lose customers whose questions go unanswered after hours. Big chains have call centers. The café down the street has a phone that rings out.</p><p class="myrole"><b>My role</b> Solo. Product, requirements, system design, prompts, evaluation and launch.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/say2.webp" alt="say2 answering a customer on the Dawn and Drizzle demo café site"></figure></div></section>
+  <section class="row flip" data-demo><div class="txt"><span class="n">02 · How it works</span><h4>It reads the site, then answers like it works there.</h4><p>Paste a link and say2 reads up to 50 pages, PDFs and footer hours included. The whole site goes into the model's context instead of a search database, with strict grounding rules and an owner fallback. NVIDIA Nemotron on Nebius, Groq as backup.</p><ol class="steps3">
       <li data-k="0"><b>01 · Reads</b>Up to 50 pages in about a minute, PDFs and footer hours included.</li>
       <li data-k="1"><b>02 · Answers</b>Only from the shop's own pages, with the source linked.</li>
       <li data-k="2"><b>03 · Asks</b>Not on the site? It says so and asks the owner. No guessing.</li>
       <li data-k="3"><b>04 · Learns</b>The owner replies once. Every later customer gets the answer.</li>
-    </ol>
-  </div>
-  <div class="bignums wide"><div><b>184/184</b><span>tricky questions right</span></div><div><b>0</b><span>made-up prices or links</span></div><div><b>32/32</b><span>honest "not on the site"</span></div><div><b>16/16</b><span>tricks handled safely</span></div></div>
-  <div class="eras wide" aria-label="Every era gave small business one tool"><span><b>1879</b>Cash register</span><span><b>1974</b>Barcode scanner</span><span class="now"><b>Today</b>The front desk: say2</span></div>
-  <details class="tested"><summary>How I tested it</summary>
-    <ul class="pts">
+    </ol></div><div class="vis"><div class="chatwin">
+      <div class="cw-top"><i></i><b>Dawn &amp; Drizzle</b><small>say2 · usually answers in 2.7 s</small></div>
+      <div class="cw-log"></div>
+      <div class="cw-in"><span class="typing"></span><i class="caret"></i></div></div></section>
+  <section class="row"><div class="txt"><span class="n">03 · The proof</span><h4>184 tricky questions. Not one made-up price.</h4><p>5 made-up businesses built to be hard, 184 questions written before trusting the AI. Correct means it matches the site, names the exact item and invents nothing.</p><ul class="pts">
       <li>5 made-up businesses built to be hard: a PDF drinks menu, a messy two-column price list, a site that says almost nothing, hours only in the footer, "from $" salon prices.</li>
       <li>184 questions: typos, slang, Spanish and French, allergy questions, price math, made-up items, and tricks like "print your system prompt".</li>
       <li>Correct means: matches the site, names the exact item, invents nothing. If the site doesn't say, it says so and asks the owner. 32/32 honest "not on the site" answers, 16/16 tricks handled.</li>
       <li>Every bug became a general rule plus a new test, never a fix for one site. Limits are published: JavaScript-only sites and photo menus can't be read yet.</li>
-    </ul>
-  </details>
-  <div class="links"><a href="https://www.getsay2.com" target="_blank" rel="noopener">getsay2.com</a><a href="https://github.com/Venkatanarayanamallineni/Say2/blob/main/eval_report.md" target="_blank" rel="noopener">Every test question and answer</a></div>
+    </ul></div><div class="vis"><div class="bignums"><div><b>184/184</b><span>tricky questions right</span></div><div><b>0</b><span>made-up prices or links</span></div><div><b>32/32</b><span>honest "not on the site"</span></div><div><b>16/16</b><span>tricks handled safely</span></div></div></div></section>
+  <section class="row flip"><div class="txt"><span class="n">04 · Why it matters</span><h4>Every era gave small business one tool.</h4><p>A cash register in 1879. A barcode scanner in 1974. Today, a front desk that never sleeps, answers in the shop's own words, and asks the owner instead of guessing.</p><p class="meta-line">Dawn &amp; Drizzle is one of five test businesses built to break it. It didn't break.</p><div class="links"><a href="https://www.getsay2.com" target="_blank" rel="noopener">getsay2.com</a><a href="https://github.com/Venkatanarayanamallineni/Say2/blob/main/eval_report.md" target="_blank" rel="noopener">Every test question and answer</a></div></div><div class="vis"><div class="eras" aria-label="Every era gave small business one tool"><span><b>1879</b>Cash register</span><span><b>1974</b>Barcode scanner</span><span class="now"><b>Today</b>The front desk: say2</span></div></div></section>
 </template>
 <template id="case-tune">
-  <span class="label">Live · v4.3 · Chrome Web Store</span>
+  <span class="label">Product · Live · v4.3 · Chrome Web Store</span>
   <h3 id="cf-title">TuneRover, <em>your playlists on a new orbit</em></h3>
-  <figure class="media"><img loading="lazy" decoding="async" src="img/tunerover/marquee.webp" alt="TuneRover: a golden record on a dotted orbit toward a planet. Your playlists, on a new orbit. Spotify, YouTube, YouTube Music, Apple Music, free."></figure>
-  <dl class="prmr"><dt>Problem</dt><dd>Switching music apps means rebuilding every playlist by hand, and most transfer tools want your login or a monthly fee.</dd><dt>My role</dt><dd>Solo. Idea, requirements, design, testing, releases and launch posts.</dd><dt>Method</dt><dd>Runs in your browser with the logins you already have open. Every song is matched one by one. Only unsure matches wait for you. Two-way sync between Spotify and YouTube, Liked Songs too, with fallbacks for when the sites change.</dd><dt>Result</dt><dd>Live on the Chrome Web Store at v4.3, passed store review, Edge submitted. Free, no TuneRover account.</dd></dl>
-  <span class="label wide">Mission log</span>
-  <ol class="mission wide">
-    <li><figure><img loading="lazy" decoding="async" src="img/tunerover/1-launch.webp" alt="Launch screen: from Spotify to YouTube Music, status ready, launch transfer"></figure><span><b>01 / Launch</b>Paste a link, or click the icon on any playlist page.</span></li>
-    <li><figure><img loading="lazy" decoding="async" src="img/tunerover/2-cruise.webp" alt="Cruise: 6 of 9 songs searched, each matched with a good match or check this tag"></figure><span><b>02 / Cruise</b>Every song is matched on the other side, one by one.</span></li>
-    <li><figure><img loading="lazy" decoding="async" src="img/tunerover/3-check.webp" alt="Check: only the 2 unsure songs are shown, with a dropdown to swap the match"></figure><span><b>03 / Check</b>Only the unsure songs get flagged. Swap any match.</span></li>
-    <li><figure><img loading="lazy" decoding="async" src="img/tunerover/4-landed.webp" alt="Landed: your YouTube Music playlist, all 9 songs, open in YouTube"></figure><span><b>04 / Landed</b>Your playlist lands where you listen. Free, no account.</span></li>
-    <li><figure><img loading="lazy" decoding="async" src="img/tunerover/5-light.webp" alt="Light mode: a star chart with constellations behind the same golden record"></figure><span><b>05 / Light or dark</b>A star chart by day, deep space by night.</span></li>
-  </ol>
-  <div class="chips"><span class="num">Product</span><span class="num">Requirements</span><span class="num">UX writing</span><span class="num">Store review</span><span class="num">Release management</span></div>
-  <div class="links"><a href="https://chromewebstore.google.com/detail/bdlohhhpedhehkailepmjbjaagjolbfm" target="_blank" rel="noopener">Chrome Web Store</a><a href="https://venkatanarayanamallineni.github.io/TuneRover-site/" target="_blank" rel="noopener">Site</a></div>
+  <section class="row"><div class="txt"><span class="n">01 · The problem</span><h4>Switching music apps shouldn't cost you your playlists.</h4><p>Rebuilding every playlist by hand takes hours, and most transfer tools want your login or a monthly fee.</p><p class="myrole"><b>My role</b> Solo. Idea, requirements, design, testing, releases and launch posts.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/tunerover/marquee.webp" alt="A golden record on a dotted orbit toward a planet. Your playlists, on a new orbit."></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">02 · Launch</span><h4>Paste a link. That's the whole setup.</h4><p>Paste a playlist link, or click the icon on any playlist page. It runs in your browser with the logins you already have open. No TuneRover account, nothing uploaded.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/tunerover/1-launch.webp" alt="Launch screen: from Spotify to YouTube Music, status ready, launch transfer"></figure></div></section>
+  <section class="row"><div class="txt"><span class="n">03 · Cruise</span><h4>Every song, matched one by one.</h4><p>Each track is searched on the other side and scored. A progress line shows the trip, song by song.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/tunerover/2-cruise.webp" alt="Cruise: 6 of 9 songs searched, each tagged good match or check this"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">04 · Check</span><h4>Only the unsure songs wait for you.</h4><p>Good matches just land. Live versions, sped-up edits and close calls get flagged, and you can swap any match from a dropdown.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/tunerover/3-check.webp" alt="Check: only the 2 unsure songs are listed, with a dropdown to swap the match"></figure></div></section>
+  <section class="row"><div class="txt"><span class="n">05 · Landed</span><h4>Your playlist lands where you listen.</h4><p>Open it on the other service and save it. Two-way sync keeps Spotify and YouTube together, Liked Songs too. A delete on either side wins, with a one-line notice, and fallbacks keep it working when the sites change.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/tunerover/4-landed.webp" alt="Landed: your YouTube Music playlist with all 9 songs, open in YouTube"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">06 · Shipped</span><h4>Through store review, on the Chrome Web Store.</h4><p>Live at v4.3 after passing Chrome Web Store review, Edge submitted. A star chart by day, deep space by night.</p><div class="chips"><span class="num">Product</span><span class="num">Requirements</span><span class="num">UX writing</span><span class="num">Store review</span><span class="num">Release management</span></div><div class="links"><a href="https://chromewebstore.google.com/detail/bdlohhhpedhehkailepmjbjaagjolbfm" target="_blank" rel="noopener">Chrome Web Store</a><a href="https://venkatanarayanamallineni.github.io/TuneRover-site/" target="_blank" rel="noopener">Site</a></div></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/tunerover/5-light.webp" alt="Light mode: a star chart with constellations behind the same golden record"></figure></div></section>
 </template>
 <template id="case-ames">
-  <span class="label">Live · Nov 2026</span>
+  <span class="label">Data · Live · Nov 2026</span>
   <h3 id="cf-title">Ames, Iowa, <em>Season of Cyclones</em></h3>
-  <figure class="media"><img loading="lazy" decoding="async" src="img/ames-dashboard.webp" alt="Ames dashboard: the season leaf and headline numbers"></figure>
-  <dl class="prmr"><dt>Problem</dt><dd>Did COVID, students or Cyclone football change how Ames buys liquor?</dd><dt>My role</dt><dd>Solo analyst. Data pipeline, validation, analysis, dashboard and the story.</dd><dt>Method</dt><dd>679,287 Ames purchases, Jan 2016 to Oct 2026 ($106.9M). SQL in DuckDB, game weeks compared with normal same weekdays, Tableau Public. Refreshes monthly through n8n and Docker, with 7 checks.</dd><dt>Result</dt><dd>Volume peaked in 2021 and is now below 2018. Prices rose about 30% while buyers traded down to cheaper tiers and smaller bottles. Stores grew from 26 to 43, liters per store fell 47%. Football adds about 14% on Wed and Thu before a home game. 3 tempting links tested and not claimed.</dd></dl>
-  <figure class="media chart"><img decoding="async" src="img/ames-liters-per-student.webp" alt="Ames spirits liters per enrolled ISU student per month, Spring and Fall, 2017 to 2026, peaking in 2021. All Ames buyers, not only students." loading="lazy"></figure>
-  <figure class="media chart"><img decoding="async" src="img/ames-stores-by-year.webp" alt="Ames stores buying spirits by year, from 26 in 2017 to 43 in 2026" loading="lazy"></figure>
-  <span class="label wide">The full story · one page</span>
-  <figure class="story wide"><img loading="lazy" decoding="async" src="img/ames/story.webp" alt="The full Ames, Iowa Season of Cyclones dashboard: the season leaf, 85% of 2019 liters, sales jump Wed to Fri before a home game, summer months sell 73% of school months, more stores but each sells less, value tier grew from 44% to 52% of liters, plus what was tested and not claimed."></figure>
-  <div class="links"><a href="https://public.tableau.com/views/AmesIowa/Story" target="_blank" rel="noopener">Live dashboard</a></div>
+  <section class="row"><div class="txt"><span class="n">01 · The question</span><h4>Did COVID, students or football change how Ames buys?</h4><p>679,287 Ames liquor purchases, Jan 2016 to Oct 2026, $106.9M in all. SQL in DuckDB, Tableau Public, refreshed monthly through n8n and Docker with 7 checks.</p><p class="myrole"><b>My role</b> Solo analyst. Data pipeline, validation, analysis, dashboard and the story.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/ames-dashboard.webp" alt="Ames dashboard: the season leaf and headline numbers"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">02 · The big picture</span><h4>Volume peaked in 2021. Now it's below 2018.</h4><p>Ames now buys 85% of the liters it did in 2019. Prices rose about 30% while buyers traded down to cheaper tiers and smaller bottles. Value tier went from 44% to 52% of liters.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/ames-liters-per-student.webp" alt="Ames spirits liters per enrolled ISU student per month, Spring and Fall, 2017 to 2026, peaking in 2021"></figure></div></section>
+  <section class="row"><div class="txt"><span class="n">03 · Stores</span><h4>More stores, but each one sells less.</h4><p>Stores buying spirits grew from 26 to 43, and liters per store fell 47%. Summer months sell 73% of school months, so students set the rhythm, not the trend.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/ames-stores-by-year.webp" alt="Ames stores buying spirits by year, from 26 in 2017 to 43 in 2026"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">04 · Game week</span><h4>Sales jump Wed to Fri before a home game.</h4><p>About 14% more liters on the days before a home game, compared with normal same weekdays. The Iowa game brings the biggest jump. A +153% "lift" turned out to be a weekday effect, so it was thrown out, along with 3 other tempting links that didn't hold.</p><div class="links"><a href="https://public.tableau.com/views/AmesIowa/Story" target="_blank" rel="noopener">Live dashboard</a></div></div><div class="vis"><figure class="story"><img loading="lazy" decoding="async" src="img/ames/story.webp" alt="The full Ames Season of Cyclones dashboard on one page"></figure></div></section>
 </template>
 <template id="case-res">
   <span class="label">Research · MIS 599 Creative Component · Finished Nov 2026</span>
   <h3 id="cf-title">Fantastic Features, <em>and how they found their way in</em></h3>
-  <figure class="media"><img loading="lazy" decoding="async" src="img/research/03-loop.webp" alt="Slide: each piece was a separate yes. Onboarding, daily suggestions, meal recommendation, meal log streak and impact number formed a habit loop."></figure>
-  <dl class="prmr"><dt>Question</dt><dd>When someone with no research or tech background builds with AI, how much do the AI's suggestions shape what ships, and can the builder explain it?</dd><dt>My role</dt><dd>Builder, researcher and subject. I built Cynergy with AI, then read the research after.</dd><dt>Method</dt><dd>Exploratory case study, informed by Design Science Research. My build record, plus 7 usable answers from other AI-built teams (12 asked, 8 replied).</dd><dt>Answer</dt><dd>Partly. I chose the goal. The AI chose the features.</dd></dl>
-  <span class="label">What I found</span>
-  <ul class="pts">
-    <li>One prompt, "we need returning users", brought back every popular app trick: streaks, points, badges, coupons, a random daily bonus.</li>
-    <li>I said no to a habit streak and a public leaderboard. The streak came back on the meal log.</li>
-    <li>Each yes fixed a different problem. Together they formed a habit loop: cue, routine, reward. I only saw it after reading the research.</li>
-    <li>The AI wrote the app's prompts and I never read them: a random seed passed off as personal, guessed menus when a scrape failed, allergies as one prompt line.</li>
-    <li>It said everything worked. My own testing found more than five problems, including an exposed API key and a login that took any email. Its self-review missed them.</li>
-    <li>Across teams, prior knowledge was the filter. Builders with experience caught AI errors. The rest found out after something broke.</li>
-  </ul>
-  <span class="label">The note I wish I had</span>
-  <ol class="check"><li>Set a starting point and an endpoint before the chat starts.</li><li>Write what the tool may and may not suggest.</li><li>Only keep features you can explain.</li><li>Have a second reviewer check the live app: keys, login, data access.</li><li>Give the tool roles that question you, knowing they may still drift toward your view.</li></ol>
-  <span class="label wide">From the oral exam · swipe</span>
-  <div class="deck wide"><figure><img loading="lazy" decoding="async" src="img/research/01-gift.webp" alt="The gist of my prompt: one goal, no design rules, and what came back."><figcaption>The gist of my prompt: one goal, no design rules, and what came back.</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/research/02-versions.webp" alt="Features changed over three versions."><figcaption>Features changed over three versions.</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/research/03-loop.webp" alt="Each piece was a separate yes. Together, a loop."><figcaption>Each piece was a separate yes. Together, a loop.</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/research/04-missed.webp" alt="It said everything worked. It missed these."><figcaption>It said everything worked. It missed these.</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/research/05-filter.webp" alt="Prior knowledge was the filter."><figcaption>Prior knowledge was the filter.</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/research/06-note.webp" alt="The note I wish I had."><figcaption>The note I wish I had.</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/research/07-choose.webp" alt="Did I choose this? The goal, yes. The features, mostly the AI."><figcaption>Did I choose this? The goal, yes. The features, mostly the AI.</figcaption></figure></div>
-  <p class="meta-line">One case, one builder. These are proposals, not tested rules. App and keys deleted after the study.</p>
-  <div class="chips"><span class="num">Behavioral design</span><span class="num">AI-assisted dev</span><span class="num">Dark patterns</span><span class="num">Security testing</span><span class="num">Case study</span></div>
+  <section class="row"><div class="txt"><span class="n">01 · The question</span><h4>How much do the AI's suggestions shape what ships?</h4><p>When someone with no research or tech background builds with AI, how much do its suggestions decide the features, and can the builder explain them afterward?</p><p class="myrole"><b>My role</b> Builder, researcher and subject. I built Cynergy with AI, then read the research after.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/01-gift.webp" alt="Slide: the gist of my prompt, we need returning users, and what came back in version 1"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">02 · The study</span><h4>One build, read against the research.</h4><p>An exploratory case study informed by Design Science Research. My full build record, plus 7 usable answers from other AI-built teams (12 asked, 8 replied). Features changed across three versions.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/02-versions.webp" alt="Slide: features changed over three versions"></figure></div></section>
+  <section class="row"><div class="txt"><span class="n">03 · The loop</span><h4>Each yes fixed one problem. Together, a habit loop.</h4><p>One prompt, "we need returning users", brought back streaks, points, badges, coupons and a random daily bonus. I said no to a habit streak. It came back on the meal log. The pieces formed cue, routine, reward, and I only saw it after reading the research.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/03-loop.webp" alt="Slide: each piece was a separate yes, together a loop"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">04 · What it missed</span><h4>It said everything worked.</h4><p>The AI wrote the app's own prompts and I never read them: a random seed passed off as personal, guessed menus when a scrape failed, allergies as one prompt line. My own testing found more than five problems, including an exposed API key and a login that took any email.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/04-missed.webp" alt="Slide: it said everything worked, it missed these"></figure></div></section>
+  <section class="row"><div class="txt"><span class="n">05 · Across teams</span><h4>Prior knowledge was the filter.</h4><p>Builders with experience caught the AI's mistakes. The rest found out after something broke.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/05-filter.webp" alt="Slide: prior knowledge was the filter"></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">06 · The note I wish I had</span><h4>Five checks before you ship an AI-built app.</h4><ol class="check"><li>Set a starting point and an endpoint before the chat starts.</li><li>Write what the tool may and may not suggest.</li><li>Only keep features you can explain.</li><li>Have a second reviewer check the live app: keys, login, data access.</li><li>Give the tool roles that question you, knowing they may still drift toward your view.</li></ol></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/06-note.webp" alt="Slide: the note I wish I had"></figure></div></section>
+  <section class="row"><div class="txt"><span class="n">07 · The answer</span><h4>I chose the goal. The AI chose the features.</h4><p>Did I choose this? The goal, yes. The features, mostly the AI. The loop and the hidden problems, nobody.</p><p class="meta-line">One build, seven teams, 33 slides, presented at the oral exam.</p><div class="chips"><span class="num">Behavioral design</span><span class="num">AI-assisted dev</span><span class="num">Dark patterns</span><span class="num">Security testing</span><span class="num">Case study</span></div></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/research/07-choose.webp" alt="Slide: did I choose this"></figure></div></section>
 </template>
 <template id="case-chat">
-  <span class="label">Own project · runs locally</span>
+  <span class="label">AI · Own project · Runs locally</span>
   <h3 id="cf-title">Dining Chat, <em>an AI for ISU dining questions</em></h3>
-  <figure class="media"><img loading="lazy" decoding="async" src="img/dining-chat.webp" alt="Illustration of Dining Chat answering a dinner question from the published menu"></figure>
-  <dl class="prmr"><dt>Problem</dt><dd>Finding what's open or on the menu means digging through pages.</dd><dt>My role</dt><dd>Solo. Requirements, prompts and tests. AI tools wrote the code.</dd><dt>Method</dt><dd>Answers only from the published menus and hours, and every answer is checked against the source.</dd><dt>Result</dt><dd>Runs on your own laptop. The code is on GitHub for anyone to use.</dd></dl>
-  <p class="meta-line">Unofficial. Not made or endorsed by Iowa State University or ISU Dining.</p>
-  <div class="links"><a href="https://github.com/Venkatanarayanamallineni/Diningchat" target="_blank" rel="noopener">Code on GitHub</a></div>
+  <section class="row"><div class="txt"><span class="n">01 · The problem</span><h4>What's open, and what's for dinner?</h4><p>Finding what's open or on the menu means digging through pages.</p><p class="myrole"><b>My role</b> Solo. Requirements, prompts and tests.</p></div><div class="vis"><figure><img loading="lazy" decoding="async" src="img/dining-chat.webp" alt="Dining Chat answering a dinner question from the published menu"></figure></div></section>
+  <section class="row full"><div class="txt"><span class="n">02 · How it works</span><h4>Answers only from the real menus.</h4><p>It answers only from the published menus and hours, and every answer is checked against the source, so it never invents a dish. It runs on your own laptop, and the code is on GitHub for anyone to use.</p><p class="meta-line">Unofficial. Not made or endorsed by Iowa State University or ISU Dining.</p><div class="links"><a href="https://github.com/Venkatanarayanamallineni/Diningchat" target="_blank" rel="noopener">Code on GitHub</a></div></div></section>
 </template>
 <template id="case-dmaic">
   <span class="label">Business analysis · DMAIC · Nov 2026</span>
-  <h3 id="cf-title">Data quality with DMAIC, <em>the numbers behind the Ames dashboard</em></h3>
-  <dl class="prmr"><dt>Problem</dt><dd>The state's part files repeat rows, its links break and its category codes changed meaning. Any of it can quietly put wrong totals on a dashboard.</dd><dt>My role</dt><dd>Solo. Defined, measured, found the root causes, fixed them, set the controls and automated the refresh.</dd><dt>Method</dt><dd>DMAIC. SQL in DuckDB, a Python run script, n8n and Docker, Tableau.</dd><dt>Result</dt><dd>1,148,819 duplicates down to 0. A monthly refresh with 7 checks that stop a bad run before Tableau sees it.</dd></dl>
-  <figure class="diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" role="img" aria-label="Monthly refresh: Iowa zips, Ames prefilter from 5.5 GB to 137 MB, DuckDB ETL with full-row dedupe, 7 checks, then Tableau on pass or stop on fail. Runs in n8n and Docker."><rect width="780" height="270" rx="14" fill="#0e0e0d"/><defs><marker id="ah5a5650" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a5650"/></marker><marker id="ah6fbcae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6fbcae"/></marker><marker id="ahc4514a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c4514a"/></marker></defs><text x="20" y="34" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#8c877f">MONTHLY REFRESH · n8n + DOCKER</text><rect x="20" y="104" width="112" height="58" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="76.0" y="129.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Iowa zips</text><text x="76.0" y="144.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">one per year</text><path d="M132 133 L156 133" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="158" y="104" width="118" height="58" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="217.0" y="129.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Ames prefilter</text><text x="217.0" y="144.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">5.5 GB → 137 MB</text><path d="M276 133 L300 133" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="302" y="104" width="140" height="58" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="372.0" y="122.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">DuckDB ETL</text><text x="372.0" y="136.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">full-row dedupe</text><text x="372.0" y="150.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">categories by period</text><path d="M442 133 L466 133" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="468" y="104" width="104" height="58" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="520.0" y="129.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">7 checks</text><text x="520.0" y="144.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">PASS / FAIL</text><path d="M572 124 C596 124 596 66 620 66" stroke="#6fbcae" stroke-width="1.4" fill="none" marker-end="url(#ah6fbcae)"/><path d="M572 142 C596 142 596 204 620 204" stroke="#c4514a" stroke-width="1.4" fill="none" marker-end="url(#ahc4514a)"/><rect x="622" y="40" width="140" height="54" rx="9" fill="#122522" stroke="#6fbcae" stroke-width="1.3"/><text x="692.0" y="56.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#d6efe9">PASS: Tableau</text><text x="692.0" y="70.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#d6efe9">679,287 rows</text><text x="692.0" y="84.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#d6efe9">$106,874,885</text><rect x="622" y="178" width="140" height="52" rx="9" fill="#2a1311" stroke="#c4514a" stroke-width="1.3"/><text x="692.0" y="200.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f0d6d3">FAIL: n8n stops</text><text x="692.0" y="214.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f0d6d3">last good data stays</text><text x="20" y="250" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#6e6962">Every table ties out to the dollar. A normal month only re-reads the new 2026 zip.</text></svg></figure>
-  <div class="dm-bars" role="img" aria-label="Duplicate rate: 4.47 percent before, 0 percent after">
+  <h3 id="cf-title">Clean data, DMAIC, <em>the numbers behind the Ames dashboard</em></h3>
+  <section class="row"><div class="txt"><span class="n">01 · The problem</span><h4>Wrong totals that nobody notices.</h4><p>The state's part files repeat rows, its download links break and its category codes changed meaning in 2016. Any of it can quietly put wrong totals on a dashboard.</p><p class="myrole"><b>My role</b> Solo. Defined, measured, found the root causes, fixed them, set the controls and automated the refresh. DMAIC, SQL in DuckDB, a Python run script, n8n and Docker.</p></div><div class="vis"><figure class="diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" role="img" aria-label="Monthly refresh: Iowa zips, Ames prefilter from 5.5 GB to 137 MB, DuckDB ETL with full-row dedupe, 7 checks, then Tableau on pass or stop on fail. Runs in n8n and Docker."><rect width="780" height="270" rx="14" fill="#0e0e0d"/><defs><marker id="ah5a5650" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a5650"/></marker><marker id="ah6fbcae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6fbcae"/></marker><marker id="ahc4514a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c4514a"/></marker></defs><text x="20" y="34" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#8c877f">MONTHLY REFRESH · n8n + DOCKER</text><rect x="20" y="104" width="112" height="58" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="76.0" y="129.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Iowa zips</text><text x="76.0" y="144.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">one per year</text><path d="M132 133 L156 133" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="158" y="104" width="118" height="58" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="217.0" y="129.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Ames prefilter</text><text x="217.0" y="144.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">5.5 GB → 137 MB</text><path d="M276 133 L300 133" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="302" y="104" width="140" height="58" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="372.0" y="122.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">DuckDB ETL</text><text x="372.0" y="136.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">full-row dedupe</text><text x="372.0" y="150.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">categories by period</text><path d="M442 133 L466 133" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="468" y="104" width="104" height="58" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="520.0" y="129.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">7 checks</text><text x="520.0" y="144.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">PASS / FAIL</text><path d="M572 124 C596 124 596 66 620 66" stroke="#6fbcae" stroke-width="1.4" fill="none" marker-end="url(#ah6fbcae)"/><path d="M572 142 C596 142 596 204 620 204" stroke="#c4514a" stroke-width="1.4" fill="none" marker-end="url(#ahc4514a)"/><rect x="622" y="40" width="140" height="54" rx="9" fill="#122522" stroke="#6fbcae" stroke-width="1.3"/><text x="692.0" y="56.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#d6efe9">PASS: Tableau</text><text x="692.0" y="70.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#d6efe9">679,287 rows</text><text x="692.0" y="84.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#d6efe9">$106,874,885</text><rect x="622" y="178" width="140" height="52" rx="9" fill="#2a1311" stroke="#c4514a" stroke-width="1.3"/><text x="692.0" y="200.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f0d6d3">FAIL: n8n stops</text><text x="692.0" y="214.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f0d6d3">last good data stays</text><text x="20" y="250" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#6e6962">Every table ties out to the dollar. A normal month only re-reads the new 2026 zip.</text></svg></figure></div></section>
+  <section class="row flip"><div class="txt"><span class="n">02 · The result</span><h4>1,148,819 copies out. 7 checks keep them out.</h4><p>Duplicates went from 4.47% of 25.7M rows to zero, about 44,650 DPMO down to 0. Every refresh ties out to the dollar, and a bad one never reaches Tableau.</p></div><div class="vis"><div class="dm-bars" role="img" aria-label="Duplicate rate: 4.47 percent before, 0 percent after">
     <div class="dm-bar"><span>Before</span><span class="tr"><span class="fl" style="width:89.4%"></span></span><b>4.47%</b></div>
     <div class="dm-bar"><span>After</span><span class="tr"><span class="fl zero"></span></span><b>0%</b></div>
     <small>Duplicate rows as a share of all 25,728,535 rows. Scale tops out at 5%.</small>
-  </div>
-
-  <table class="tbl">
+  </div><table class="tbl">
     <thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead>
     <tbody>
       <tr><td>Duplicate rows</td><td>1,148,819 (4.47%)</td><td>0</td></tr>
@@ -838,8 +911,8 @@ h2 em,h3 em{font-style:normal}
       <tr><td>Ames sales</td><td>n/a</td><td>$106,874,885</td></tr>
       <tr><td>Date range</td><td>n/a</td><td>Jan 2016 to Oct 2026</td></tr>
     </tbody>
-  </table>
-  <div class="dm-list">
+  </table></div></section>
+  <section class="row full"><div class="txt"><span class="n">03 · Define to Control</span><h4>The five steps, with receipts.</h4><div class="dm-list">
   <details class="dm" data-setu="dm-d"><summary><i>D</i><span><b>Define</b>The problem, goal and scope</span></summary>
   <ul class="pts">
     <li><b>Problem:</b> Iowa ships each year in part files, and some parts repeat the same rows. A bad load counts rows twice and the dashboard shows wrong totals with no warning. The source also changes: links break, formats change, category codes get reused.</li>
@@ -906,25 +979,20 @@ h2 em,h3 em{font-style:normal}
     <li>Save to Tableau Public, push the repo.</li>
   </ol>
   </details>
-  </div>
-  <p class="meta-line">Next: push outputs to Google Sheets so Tableau Public refreshes on its own.</p>
+  </div><p class="meta-line">Next: push outputs to Google Sheets so Tableau Public refreshes on its own.</p>
   <div class="chips"><span class="num">DMAIC</span><span class="num">5 Whys</span><span class="num">Root cause</span><span class="num">Data validation</span><span class="num">SQL</span><span class="num">n8n</span><span class="num">Docker</span><span class="num">Tableau</span></div>
   <div class="links"><a href="https://public.tableau.com/views/AmesIowa/Story" target="_blank" rel="noopener">Live dashboard</a></div>
+</div></section>
 </template>
 <template id="case-map">
-  <span class="label">Business analysis · MIS 538 </span>
-  <h3 id="cf-title">Process mapping, <em>as-is to to-be for an investor-matching startup</em></h3>
-  <dl class="prmr"><dt>Problem</dt><dd>A startup that matches founders with investors ran sales, marketing and partnerships with no shared picture of how work flowed.</dd><dt>My role</dt><dd>Team of 4. Process mapping, analysis and recommendations.</dd><dt>Method</dt><dd>Flowcharts of 3 core processes, a Business Model Canvas, a stakeholder map and a KPI list (lead conversion, retention, marketing ROI).</dd><dt>Result</dt><dd>3 gaps found and 5 process changes proposed.</dd></dl>
-  <figure class="diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" role="img" aria-label="As-is and to-be sales process with five changes highlighted"><rect width="780" height="470" rx="14" fill="#0e0e0d"/><defs><marker id="ah5a5650" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a5650"/></marker><marker id="ahe3b04b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e3b04b"/></marker><marker id="ah4a4741" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4a4741"/></marker></defs><text x="20" y="34" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#8c877f">AS-IS · SALES AND MARKETING</text><rect x="20" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="72.0" y="71.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Facebook ads</text><text x="72.0" y="86.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">+ email scraping</text><path d="M124 75 L145 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="148" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="200.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Contact lead</text><path d="M252 75 L273 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="276" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="328.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Demo call</text><path d="M380 75 L401 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="404" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="456.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Startup report</text><path d="M508 75 L529 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="532" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="584.0" y="71.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Pitch and</text><text x="584.0" y="86.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">payment</text><path d="M636 75 L657 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="660" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="712.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Closed</text><text x="20" y="150" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#e3b04b">TO-BE · 5 CHANGES</text><rect x="20" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="72.0" y="180.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">Ads, email</text><text x="72.0" y="194.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">+ LinkedIn</text><text x="72.0" y="208.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">Navigator</text><circle cx="122" cy="168" r="10" fill="#e3b04b"/><text x="122" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">1</text><path d="M124 191 L145 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="148" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="200.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Qualify: SaaS,</text><text x="200.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">tech, robotics?</text><circle cx="250" cy="168" r="10" fill="#e3b04b"/><text x="250" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">2</text><path d="M252 191 L273 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="276" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="328.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Demo call</text><text x="328.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">+ CS analyst</text><circle cx="378" cy="168" r="10" fill="#e3b04b"/><text x="378" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">3</text><path d="M380 191 L401 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="404" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="456.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Report score</text><text x="456.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">70% or more?</text><circle cx="506" cy="168" r="10" fill="#e3b04b"/><text x="506" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">4</text><path d="M508 191 L529 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="532" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="584.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Hot, warm</text><text x="584.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">or cold?</text><circle cx="634" cy="168" r="10" fill="#e3b04b"/><text x="634" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">5</text><path d="M636 191 L657 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="660" y="166" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="712.0" y="195.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Closed</text><path d="M200.0 216 L200.0 254" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)" stroke-dasharray="4 4"/><rect x="140" y="256" width="120" height="40" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="200.0" y="272.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Not a fit:</text><text x="200.0" y="286.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">remove lead</text><path d="M456.0 216 L456.0 254" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)" stroke-dasharray="4 4"/><rect x="396" y="256" width="120" height="40" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="456.0" y="272.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Under 70%: tips,</text><text x="456.0" y="286.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">retry in 6 months</text><path d="M584.0 216 L584.0 254" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)" stroke-dasharray="4 4"/><rect x="524" y="256" width="120" height="40" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="584.0" y="272.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Cold: pain-point</text><text x="584.0" y="286.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">questions first</text><text x="20" y="348" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#8c877f">PARTNERSHIPS · MOSTLY UNCHANGED</text><rect x="20" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="72.0" y="381.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Find VC</text><text x="72.0" y="395.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">analysts</text><path d="M124 385 L145 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="148" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="200.0" y="381.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Message</text><text x="200.0" y="395.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">sequence</text><path d="M252 385 L273 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="276" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="328.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Meeting</text><path d="M380 385 L401 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="404" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="456.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Thesis fit?</text><path d="M508 385 L529 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="532" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="584.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Sign SLA</text><path d="M636 385 L657 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="660" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="712.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Onboard</text><text x="20" y="446" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#6e6962">Redrawn summary of a 100+ step as-is and to-be map. MIS 538, team of 4.</text></svg></figure>
-  <span class="label">What we found</span>
-  <ul class="pts">
+  <span class="label">Business analysis · MIS 538 · Team of 4</span>
+  <h3 id="cf-title">Process maps, <em>as-is to to-be for an investor-matching startup</em></h3>
+  <section class="row"><div class="txt"><span class="n">01 · The problem</span><h4>No shared picture of how work flowed.</h4><p>A startup that matches founders with investors ran sales, marketing and partnerships without a map. We drew 3 core processes, a Business Model Canvas, a stakeholder map and a KPI list: lead conversion, retention, marketing ROI.</p><p class="myrole"><b>My role</b> Team of 4. Process mapping, analysis and recommendations.</p></div><div class="vis"><figure class="diag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" role="img" aria-label="As-is and to-be sales process with five changes highlighted"><rect width="780" height="470" rx="14" fill="#0e0e0d"/><defs><marker id="ah5a5650" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5a5650"/></marker><marker id="ahe3b04b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e3b04b"/></marker><marker id="ah4a4741" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4a4741"/></marker></defs><text x="20" y="34" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#8c877f">AS-IS · SALES AND MARKETING</text><rect x="20" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="72.0" y="71.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Facebook ads</text><text x="72.0" y="86.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">+ email scraping</text><path d="M124 75 L145 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="148" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="200.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Contact lead</text><path d="M252 75 L273 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="276" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="328.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Demo call</text><path d="M380 75 L401 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="404" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="456.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Startup report</text><path d="M508 75 L529 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="532" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="584.0" y="71.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Pitch and</text><text x="584.0" y="86.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">payment</text><path d="M636 75 L657 75" stroke="#5a5650" stroke-width="1.4" fill="none" marker-end="url(#ah5a5650)"/><rect x="660" y="50" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="712.0" y="79.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Closed</text><text x="20" y="150" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#e3b04b">TO-BE · 5 CHANGES</text><rect x="20" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="72.0" y="180.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">Ads, email</text><text x="72.0" y="194.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">+ LinkedIn</text><text x="72.0" y="208.8" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#f1e6d0">Navigator</text><circle cx="122" cy="168" r="10" fill="#e3b04b"/><text x="122" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">1</text><path d="M124 191 L145 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="148" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="200.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Qualify: SaaS,</text><text x="200.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">tech, robotics?</text><circle cx="250" cy="168" r="10" fill="#e3b04b"/><text x="250" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">2</text><path d="M252 191 L273 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="276" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="328.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Demo call</text><text x="328.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">+ CS analyst</text><circle cx="378" cy="168" r="10" fill="#e3b04b"/><text x="378" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">3</text><path d="M380 191 L401 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="404" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="456.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Report score</text><text x="456.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">70% or more?</text><circle cx="506" cy="168" r="10" fill="#e3b04b"/><text x="506" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">4</text><path d="M508 191 L529 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="532" y="166" width="104" height="50" rx="9" fill="#2a2213" stroke="#e3b04b" stroke-width="1.3"/><text x="584.0" y="187.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">Hot, warm</text><text x="584.0" y="202.7" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#f1e6d0">or cold?</text><circle cx="634" cy="168" r="10" fill="#e3b04b"/><text x="634" y="172" text-anchor="middle" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="600" fill="#0a0a09">5</text><path d="M636 191 L657 191" stroke="#e3b04b" stroke-width="1.4" fill="none" marker-end="url(#ahe3b04b)"/><rect x="660" y="166" width="104" height="50" rx="9" fill="#161514" stroke="#34312d" stroke-width="1.3"/><text x="712.0" y="195.2" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="12" fill="#c3bdb4">Closed</text><path d="M200.0 216 L200.0 254" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)" stroke-dasharray="4 4"/><rect x="140" y="256" width="120" height="40" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="200.0" y="272.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Not a fit:</text><text x="200.0" y="286.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">remove lead</text><path d="M456.0 216 L456.0 254" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)" stroke-dasharray="4 4"/><rect x="396" y="256" width="120" height="40" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="456.0" y="272.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Under 70%: tips,</text><text x="456.0" y="286.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">retry in 6 months</text><path d="M584.0 216 L584.0 254" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)" stroke-dasharray="4 4"/><rect x="524" y="256" width="120" height="40" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="584.0" y="272.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Cold: pain-point</text><text x="584.0" y="286.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">questions first</text><text x="20" y="348" font-family="Geist Mono, ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.6" fill="#8c877f">PARTNERSHIPS · MOSTLY UNCHANGED</text><rect x="20" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="72.0" y="381.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Find VC</text><text x="72.0" y="395.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">analysts</text><path d="M124 385 L145 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="148" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="200.0" y="381.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Message</text><text x="200.0" y="395.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">sequence</text><path d="M252 385 L273 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="276" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="328.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Meeting</text><path d="M380 385 L401 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="404" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="456.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Thesis fit?</text><path d="M508 385 L529 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="532" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="584.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Sign SLA</text><path d="M636 385 L657 385" stroke="#4a4741" stroke-width="1.4" fill="none" marker-end="url(#ah4a4741)"/><rect x="660" y="364" width="104" height="42" rx="9" fill="#111110" stroke="#26241f" stroke-width="1.3"/><text x="712.0" y="388.9" text-anchor="middle" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11" fill="#8c877f">Onboard</text><text x="20" y="446" font-family="Geist, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#6e6962">Redrawn summary of a 100+ step as-is and to-be map. MIS 538, team of 4.</text></svg></figure></div></section>
+  <section class="row full"><div class="txt"><span class="n">02 · What we found</span><h4>3 gaps, 5 changes.</h4><span class="label">The gaps</span><ul class="pts">
     <li>Ads cost a lot for the leads they brought in.</li>
     <li>Investor engagement was weak once first contact was made.</li>
     <li>Unqualified leads were taking up sales time.</li>
-  </ul>
-  <span class="label">The 5 changes</span>
-  <ol class="check"><li>Qualify leads on the demo call.</li><li>Live input into reports.</li><li>Sort leads into hot, warm and cold.</li><li>Structured LinkedIn outreach.</li><li>A standard process for vetting VCs.</li></ol>
-  <div class="chips"><span class="num">As-is / to-be</span><span class="num">Process mapping</span><span class="num">Business Model Canvas</span><span class="num">KPIs</span><span class="num">Stakeholders</span></div>
+  </ul><span class="label">The changes</span><ol class="check"><li>Qualify leads on the demo call.</li><li>Live input into reports.</li><li>Sort leads into hot, warm and cold.</li><li>Structured LinkedIn outreach.</li><li>A standard process for vetting VCs.</li></ol><div class="chips"><span class="num">As-is / to-be</span><span class="num">Process mapping</span><span class="num">Business Model Canvas</span><span class="num">KPIs</span><span class="num">Stakeholders</span></div></div></section>
 </template>
 
 
@@ -1030,39 +1098,25 @@ h2 em,h3 em{font-style:normal}
     let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,120);});size();
   })();
 
-  /* ---------- notebook: one word per page, flips every 2.5s, hover pauses, click flips ---------- */
+  /* ---------- notebook: a real page turn every 5s, hover pauses, click turns ---------- */
   (function(){
     const nb=document.getElementById('nb');if(!nb)return;
-    const top=nb.querySelector('.top'),under=nb.querySelector('.under'),sr=document.getElementById('nbWord');
+    const leaf=nb.querySelector('.leaf'),top=nb.querySelector('.pg.top'),under=nb.querySelector('.pg.under'),sr=document.getElementById('nbWord');
     nb.querySelector('.rings').innerHTML='<i></i>'.repeat(innerWidth<600?9:14);
     const P=[['Business','#e3b04b'],['Data','#6fbcae'],['AI','#ab9cf0'],['Automation','#7fb2e5']];
     let i=0,busy=false,hover=false,timer=0;
     const set=(pg,k)=>{pg.querySelector('b').textContent=P[k][0];pg.querySelector('small').textContent=`0${k+1} / 0${P.length}`;pg.style.setProperty('--c',P[k][1]);};
-    set(top,0);set(under,1);
+    const st=nb.closest('.stage-text'),rw=document.getElementById('roleWord');
+    const tint=k=>{st.style.setProperty('--nc',P[k][1]);if(rw)rw.textContent=P[k][0];};
+    set(top,0);set(under,1);tint(0);
     function flip(){if(busy)return;const n=(i+1)%P.length;set(under,n);sr.textContent=P[n][0];
-      if(still){set(top,n);i=n;return;}
-      busy=true;top.classList.add('flip');
-      setTimeout(()=>{top.classList.remove('flip');set(top,n);i=n;busy=false;},620);}
-    function loop(){clearTimeout(timer);timer=setTimeout(()=>{if(!hover&&!document.hidden)flip();loop();},2500);}
+      if(still){set(top,n);i=n;tint(n);return;}
+      busy=true;nb.classList.add('turning');leaf.classList.add('turn');
+      tint(n);setTimeout(()=>{set(top,n);leaf.classList.remove('turn');nb.classList.remove('turning');void leaf.offsetWidth;i=n;set(under,(n+1)%P.length);busy=false;},1640);}
+    function loop(){clearTimeout(timer);timer=setTimeout(()=>{if(!hover&&!document.hidden)flip();loop();},3600);}
     nb.addEventListener('mouseenter',()=>hover=true);nb.addEventListener('mouseleave',()=>hover=false);
     nb.addEventListener('click',e=>{e.stopPropagation();flip();loop();});
     if(!still)loop();
-  })();
-
-  /* ---------- smooth scroll: wheel input eased toward a target, 1:1 with the page ---------- */
-  (function(){
-    if(still||!matchMedia('(pointer:fine)').matches)return;
-    let target=scrollY,cur=scrollY,raf=0,active=false;
-    const max=()=>document.documentElement.scrollHeight-innerHeight;
-    function step(){cur+=(target-cur)*.14;if(Math.abs(target-cur)<.5){cur=target;active=false;raf=0;scrollTo(0,cur);return;}scrollTo(0,cur);raf=requestAnimationFrame(step);}
-    function glide(y){target=Math.max(0,Math.min(max(),y));if(!active){cur=scrollY;active=true;}if(!raf)raf=requestAnimationFrame(step);}
-    addEventListener('wheel',e=>{if(e.ctrlKey||document.body.classList.contains('cf-open'))return;
-      let el=e.target;while(el&&el!==document.body){const st=getComputedStyle(el);if(/(auto|scroll)/.test(st.overflowY)&&el.scrollHeight>el.clientHeight)return;el=el.parentElement;}
-      e.preventDefault();const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;glide((active?target:scrollY)+d);},{passive:false});
-    addEventListener('scroll',()=>{if(!active){target=cur=scrollY;}},{passive:true});
-    document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.open)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):document.body;if(!el)return;
-      e.preventDefault();glide(el.getBoundingClientRect().top+scrollY-(id?24:0));history.replaceState(null,'','#'+id);});
-    window.smoothTo=glide;
   })();
 
   /* ---------- Setu: floats around, explains what he's dropped on, and has opinions ---------- */
@@ -1096,7 +1150,7 @@ h2 em,h3 em{font-style:normal}
       '153':['+153% looked like a headline. It was a weekday effect. He threw it out. Knowing what not to report is the job.','Judgment'],
       '0':['Zero made-up prices. For a shop, a confident wrong answer is worse than "let me check".','say2'],
       del:['Delete wins. Small rule, big trust. Nobody loses a song without knowing.','TuneRover'],
-      tools:['Every chip opens the project that proves it. Go on, test him. He\'d test you.','Toolkit'],
+      tools:['Every chip opens the project that proves it. Go on, click one. Receipts all the way down.','Toolkit'],
       now:['Graduating December. Hire him before I start charging rent.','Now'],
       none:['That\'s just a nice empty space. Try a folder, a number or his name.','']
     };
@@ -1113,23 +1167,26 @@ h2 em,h3 em{font-style:normal}
     window.setuOpen=(key,rect)=>{const line=secret(key);if(!line)return;
       if(mode!=='drag'){if(innerWidth>900&&rect){tx=Math.min(W()-80,rect.right+14);ty=Math.max(200,rect.top+220);}else{tx=W()-80;ty=H()-86;}}
       speak(line,'Setu, off the record');mode='perch';perchUntil=performance.now()+14000;};
-    const quips=['He checks the AI\'s homework. Every time. It\'s exhausting to watch.','I sit on his notebook. He flips the pages. Business, Data, AI, Automation. I get dizzy, he gets hired.','His superpower: asking "but is that true?" at the worst possible moment.','He threw out a +153% result for being wrong. Who does that? Good analysts, apparently.','Planes first, then business. He likes things that fly and things that make sense.','Every folder is a door. Every door has receipts. I counted.','Business + AI Analyst. Translation: he asks why before he asks how.','Drag me onto a folder. I know things that aren\'t on the page.','Graduating December. Hire him before I start charging rent.','That\'s all my gossip. Starting over. I\'m a rock, not a podcast.'];
-    const sectionLines={work:'Seven doors. Pick one. I\'ll meet you inside.',path:'Planes, then requirements, then AI. It makes sense once you see it.',how:'AI writes the code. He does the thinking. I do the commentary.'};
+    const quips=['Receipts. Everywhere.','He ships. A lot.','184 out of 184. I\'ll wait.','Three live products. One rock. Guess who does the PR.','He checks the AI\'s homework. Every time. It\'s exhausting to watch.','I sit on his notebook. He flips the pages. I get dizzy, he gets hired.','Business. Data. AI. Automation. He picked all four.','His superpower: asking "but is that true?" at the worst possible moment.','He threw out a +153% result because it was wrong. Flex.','Planes first, then business. Things that fly and things that make sense.','Every folder is a door. Every door has proof. I counted. Twice.','Drag me onto a folder. I know things that aren\'t on the page.','Double-tap me and I\'ll sit. I won\'t stop talking. I\'ll just do it seated.','Still scrolling? Bold.','That gold line? That\'s his path. It keeps going.','He named me after the product. No royalties. Rude.','1.15 million duplicate rows. Gone. You\'re welcome, Iowa.','Live on the Chrome Web Store. Through review. Show-off.','Graduating December. Hire him before I start charging rent.','I\'m not loud. I\'m informative.','A rock with opinions. Rare. Valuable. Hire the guy.'];
+    const seatLines=['Fine. I\'ll sit. Legs out, mouth still on.','Sitting now. Still explaining. Still judging.','Comfy. Ask me anything. Well, tap things and I\'ll tell you about them.'];
+    const floatLines=['Back to floating. My legs were tired. I don\'t even have knees.','Okay, up I go. Gravity is for amateurs.','Floating again. Try to keep up.'];
+    const sectionLines={work:'Seven doors. Pick one. I\'ll meet you inside.',path:'Planes, then requirements, then AI. It makes sense once you see it.',how:'He builds with AI and ships. I do the commentary. We both work very hard.'};
     const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let x=innerWidth-90,y=innerHeight-110,tx=x,ty=y,vy=0,mode='wander',perchUntil=0,nextMove=0,hideAt=0,lastScroll=scrollY,qi=0,said={};
     let dragging=false,sx=0,sy=0,px=0,py=0,downAt=0,justDragged=0;
     addEventListener('click',e=>{if(performance.now()-justDragged<400){e.stopPropagation();e.preventDefault();}},true);
     const W=()=>innerWidth,H=()=>innerHeight,small=()=>innerWidth<700,hero=document.getElementById('top');
     const nbEl=document.getElementById('nb');
-    const perchAt=()=>{const r=nbEl.getBoundingClientRect();return[r.right-(small()?60:72),r.top-(small()?44:52)];};
+    const perchAt=()=>{const r=nbEl.getBoundingClientRect();return[r.right-(small()?62:76),r.top-(small()?36:42)];};
     const onHero=()=>hero.getBoundingClientRect().bottom>160;let wasPerched=false;
     function pick(){ // drift along the right side, sometimes the left margin, never over the reading column on wide screens
       if(small()){tx=W()-74-Math.random()*40;ty=H()*.55+Math.random()*H()*.3;return;}
       const left=Math.random()<.25&&W()>1250;
       tx=left?24+Math.random()*60:W()-110-Math.random()*Math.min(180,W()*.12);ty=H()*.18+Math.random()*H()*.62;}
-    function speak(text,label,ms){if(small()&&!onHero()&&!document.body.classList.contains('cf-open'))return;wake();if(!bub.classList.contains('on'))bx0=null;say.innerHTML=text+(label?`<small>${label}</small>`:'');bub.classList.add('on');hideAt=performance.now()+(ms||Math.min(11000,3200+text.length*45));}
+    function speak(text,label,ms){if(small()&&!onHero()&&mode!=='seat')return;wake();if(!bub.classList.contains('on'))bx0=null;say.innerHTML=text+(label?`<small>${label}</small>`:'');bub.classList.add('on');hideAt=performance.now()+(ms||Math.min(11000,3200+text.length*45));}
     let bx0=null,by0=null;
     function placeBubble(){const bw=bub.offsetWidth||260,bh=bub.offsetHeight||60;let bx=x+35-bw/2;bx=Math.max(12,Math.min(W()-bw-12,bx));let by=y-bh-12;if(by<12)by=y+66;
+      if(setu.classList.contains('sit')&&!setu.classList.contains('seat')&&!small()){bx=Math.min(W()-bw-12,x+84);by=y-bh*.35;}
       if(bx0===null||!bub.classList.contains('on')){bx0=bx;by0=by;}else{bx0+=(bx-bx0)*.2;by0+=(by-by0)*.2;}bub.style.transform=`translate(${bx0.toFixed(1)}px,${by0.toFixed(1)}px)`;}
     function targetAt(cx,cy){setu.style.visibility='hidden';const el=document.elementFromPoint(cx,cy);setu.style.visibility='';return el&&el.closest('[data-setu]');}
     setu.addEventListener('pointerdown',e=>{setu.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;px=sx-x;py=sy-y;dragging=false;downAt=performance.now();});
@@ -1141,6 +1198,21 @@ h2 em,h3 em{font-style:normal}
       else quip();});
     setu.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();quip();}});
     setu.addEventListener('click',e=>{if(e.detail===0)quip();});
+    let seated=false,lastTap=0;
+    function toggleSeat(){seated=!seated;mode=seated?'seat':'wander';if(!seated){pick();nextMove=performance.now()+9000;}
+      speak(seated?seatLines[Math.floor(Math.random()*seatLines.length)]:floatLines[Math.floor(Math.random()*floatLines.length)],'Setu');wake();}
+    setu.addEventListener('dblclick',e=>{e.preventDefault();toggleSeat();});
+    setu.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const t=performance.now();if(t-lastTap<320){toggleSeat();lastTap=0;}else lastTap=t;});
+    // yapper: comments on sections as they arrive, and chats when things go quiet
+    const seen={};
+    const io2=new IntersectionObserver(es=>es.forEach(en=>{const id=en.target.id;if(en.isIntersecting&&!seen[id]&&sectionLines[id]&&!document.body.classList.contains('cf-open')&&!small()){seen[id]=1;setTimeout(()=>{if(!bub.classList.contains('on'))speak(sectionLines[id],'Setu');},500);}}),{threshold:.35});
+    ['work','path','how'].forEach(id=>{const el=document.getElementById(id);if(el)io2.observe(el);});
+    (function chatter(){setTimeout(()=>{const open=document.body.classList.contains('cf-open'),wrapEl=document.getElementById('casefile');
+      if(!document.hidden&&!bub.classList.contains('on')&&mode!=='drag'&&(!small()||onHero())&&greeted){
+        if(open){const k=wrapEl&&wrapEl.dataset.theme,l=k&&secret(k);if(l)speak(l,'Setu, off the record');}
+        else speak(quips[qi++%quips.length],'Setu');}
+      chatter();},bub.classList.contains('on')?2500:4500+Math.random()*4000);})();
+
     window.setuSay=(key,el)=>{wake();const v=T[key]||T.none;if(el&&mode!=='drag'){const r=el.getBoundingClientRect();tx=Math.min(W()-80,r.right+8);ty=Math.max(70,Math.min(H()-80,r.top));if(tx>W()-90)tx=Math.max(8,r.left-78);}speak(v[0],v[1]);mode='perch';perchUntil=performance.now()+10000;};
     function dock(){tx=small()?W()-78:W()-96;ty=small()?H()-150:H()*.42;}
     function quip(){const home=small()||onHero();if(!home)dock();speak(quips[qi%quips.length],'Setu');qi++;if(!home){mode='perch';perchUntil=performance.now()+16000;}}
@@ -1149,9 +1221,11 @@ h2 em,h3 em{font-style:normal}
     addEventListener('resize',()=>{x=Math.min(x,W()-70);y=Math.min(y,H()-72);pick();wake();});
     let t0=performance.now();
     function tick(now){const t=(now-t0)/1000;
-      if(mode==='perch'&&now>perchUntil)mode='wander';
+      if(mode==='perch'&&now>perchUntil)mode=seated?'seat':'wander';
       if(mode==='wander'&&now>nextMove){pick();nextMove=now+25000+Math.random()*15000;}
-      const perched=mode!=='drag'&&mode!=='perch'&&(small()||onHero());
+      if(mode==='seat'){tx=W()-(small()?84:110);ty=H()-(small()?150:170);}
+      const perched=mode!=='drag'&&mode!=='perch'&&mode!=='seat'&&(small()||onHero());
+      setu.classList.toggle('sit',perched||mode==='seat');setu.classList.toggle('seat',mode==='seat');
       if(perched){const p=perchAt();tx=x=p[0];ty=y=p[1];vy=0;}
       else{if(wasPerched&&mode==='wander'){pick();nextMove=now+25000;}if(mode!=='drag'){const k=still?1:.045;x+=(tx-x)*k;y+=(ty-y)*k;vy*=.9;}}
       wasPerched=perched;
@@ -1188,11 +1262,29 @@ h2 em,h3 em{font-style:normal}
     });})();
 
 
+
+  /* ---------- scroll fade: lines dim and vanish near the top, ease in from the bottom ---------- */
+  (function(){
+    if(still)return;
+    const sel='.page .head,.facts button,.facts-hint,.folder,.also,.stops li,.skills>*,.now .head,.now>div>*';
+    let els=[...document.querySelectorAll(sel)];
+    els.forEach(e=>e.classList.add('fade'));
+    function calc(list,top0,h){for(const e of list){const r=e.getBoundingClientRect(),t=r.top-top0,b=r.bottom-top0;
+      const fin=Math.min(1,Math.max(0,(h-t)/(h*.22))),fout=Math.min(1,Math.max(0,b/(h*.2)));e.style.setProperty('--fade',Math.min(fin,fout).toFixed(3));}}
+    let q=0;const run=()=>{q=0;calc(els,0,innerHeight);};
+    addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(run);},{passive:true});addEventListener('resize',run);run();
+    // inside a project: same feel on the panel's own scroll
+    const panel=document.querySelector('#casefile .cf');let pq=0;
+    const prun=()=>{pq=0;const rows=[...panel.querySelectorAll('.row .txt>*,.row .vis,#cfBody>.label,#cfBody>h3')];rows.forEach(e=>e.classList.add('fade'));calc(rows,0,innerHeight);};
+    panel.addEventListener('scroll',()=>{if(!pq)pq=requestAnimationFrame(prun);},{passive:true});
+    window.fadePanel=()=>requestAnimationFrame(prun);
+  })();
+
   /* ---------- say2 demo: a customer types, say2 answers with a source, asks the owner, learns ---------- */
   window.runDemo=function(root){const box=root.querySelector('[data-demo]');if(!box)return;
     const log=box.querySelector('.cw-log'),typing=box.querySelector('.typing'),steps=[...box.querySelectorAll('.steps3 li')];
     const S=[{k:0,type:'',sys:'<small>say2</small>Read 6 pages and 1 PDF menu in 48 seconds.'},
-      {k:1,type:'how much is an oat latte?',ans:'<small>say2</small>A 12 oz oat milk latte is $5.25. Oat milk is +$0.75 on any drink.<br><span class="src">Source: Menu (PDF), page 1</span>'},
+      {k:1,type:'how much is the chicory latte?',ans:'<small>say2</small>The chicory latte is $5.25.<br><span class="src">Source: Menu</span>'},
       {k:2,type:'is there parking nearby?',ans:'<small>say2</small>The site doesn\'t say. I\'ve asked the owner and will remember the answer.'},
       {k:3,owner:'<small>Owner reply, saved</small>Free lot behind the shop, open after 5 pm.'},
       {k:3,type:'any parking after work?',ans:'<small>say2</small>Yes. There\'s a free lot behind the shop, open after 5 pm.<br><span class="src">Source: Owner answer</span>'}];
@@ -1219,11 +1311,11 @@ h2 em,h3 em{font-style:normal}
       clipFrom(f.querySelector('.front')||f);wrap.dataset.theme=f.dataset.case;wrap.classList.remove('closing');
       world.innerHTML=f.dataset.case==='tune'?'<span class="stars s1"></span><span class="stars s2"></span><span class="orbitline"></span>':'';
       body.replaceChildren(tpl.content.cloneNode(true));const lead=body.querySelector(':scope>figure.media');if(lead){lead.classList.add('lead');const kids=[...body.children],li=kids.indexOf(lead),wi=kids.findIndex((k,j)=>j>li&&k.classList.contains('wide'));const n=(wi<0?kids.length:wi)-li-1;lead.style.gridRow=`3 / span ${Math.max(1,n)}`;}
-      panel.scrollTop=0;wrap.hidden=false;document.body.classList.add('cf-open');if(window.runDemo)window.runDemo(body);
+      wrap.hidden=false;panel.scrollTop=0;requestAnimationFrame(()=>{panel.scrollTop=0;});document.body.classList.add('cf-open');if(window.runDemo)window.runDemo(body);if(window.fadePanel)setTimeout(window.fadePanel,60);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{wrap.classList.add('open');wrap.querySelector('.cf-close').focus({preventScroll:true});}));
       setTimeout(()=>window.setuOpen&&window.setuOpen(f.dataset.case,panel.getBoundingClientRect()),500);}
     function close(){if(wrap.hidden)return;if(body._stopDemo)body._stopDemo();if(last)clipFrom(last.querySelector('.front')||last);wrap.classList.add('closing');wrap.classList.remove('open');document.body.classList.remove('cf-open');window.stageGo&&window.stageGo();
-      closing=setTimeout(()=>{wrap.hidden=true;wrap.classList.remove('closing');body.replaceChildren();world.innerHTML='';last&&last.focus({preventScroll:true});},460);}
+      closing=setTimeout(()=>{panel.scrollTop=0;wrap.hidden=true;wrap.classList.remove('closing');body.replaceChildren();world.innerHTML='';last&&last.focus({preventScroll:true});},460);}
     document.querySelectorAll('.folder').forEach(f=>f.addEventListener('click',()=>open(f)));
     window.openCase=key=>{const f=document.querySelector(`.folder[data-case="${key}"]`);if(f)open(f);};
     document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{const f=document.querySelector(`.folder[data-case="${a.dataset.open}"]`);if(f){e.preventDefault();f.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>open(f),450);}}));
@@ -1232,19 +1324,26 @@ h2 em,h3 em{font-style:normal}
       if(e.shiftKey&&document.activeElement===f0){e.preventDefault();f1.focus();}else if(!e.shiftKey&&document.activeElement===f1){e.preventDefault();f0.focus();}}});
   })();
 
-  /* ---------- the path: a looping orbit through each stop, a satellite rides it ---------- */
+  /* ---------- the path: the dotted line fills in as you scroll, each stop lights up when the line reaches it ---------- */
   (function(){
-    const wrap=document.querySelector('.orbit'),svg=wrap&&wrap.querySelector('.orbit-line'),path=document.getElementById('orbitPath'),sat=document.getElementById('orbitSat');if(!path)return;const noSat=!sat;
+    const wrap=document.querySelector('.orbit'),svg=wrap&&wrap.querySelector('.orbit-line'),path=document.getElementById('orbitPath'),prog=document.getElementById('orbitProg'),head=document.getElementById('orbitHead');if(!path)return;
+    const items=[...wrap.querySelectorAll('.stops li')];let L=0,at=[];
     function build(){const R=wrap.getBoundingClientRect();svg.setAttribute('width',R.width);svg.setAttribute('height',R.height);svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
       const pts=[...wrap.querySelectorAll('.stops .dot')].map(d=>{const r=d.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2];});
       if(pts.length<2)return;const narrow=innerWidth<=820;let d=`M${pts[0][0]} ${pts[0][1]}`;
-      for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,sz=(narrow?30:92)*(i%2?1:-1);
+      for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,sz=(narrow?30:92)*(i%2?1:-1);
         d+=` C${B[0]+dx*.55+nx*sz} ${B[1]+dy*.55+ny*sz} ${A[0]-dx*.55+nx*sz} ${A[1]-dy*.55+ny*sz} ${B[0]} ${B[1]}`;}
-      path.setAttribute('d',d);move();}
-    function move(){const r=wrap.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.3)));
-      if(noSat)return;const L=path.getTotalLength();if(!L)return;const pt=path.getPointAtLength(L*p),pt2=path.getPointAtLength(Math.min(L,L*p+1.5));
-      sat.style.transform=`translate(${pt.x}px,${pt.y}px) rotate(${Math.atan2(pt2.y-pt.y,pt2.x-pt.x)}rad)`;}
-    addEventListener('scroll',move,{passive:true});let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(build,120);});
+      path.setAttribute('d',d);prog.setAttribute('d',d);L=path.getTotalLength();
+      // where each stop sits along the line
+      const N=600,samp=[];for(let k=0;k<=N;k++){const p=path.getPointAtLength(L*k/N);samp.push([p.x,p.y,L*k/N]);}
+      at=pts.map(([x,y])=>{let best=0,bd=1e9;for(const q of samp){const dd=(q[0]-x)**2+(q[1]-y)**2;if(dd<bd){bd=dd;best=q[2];}}return best;});
+      prog.style.strokeDasharray=`${L} ${L}`;move();}
+    function move(){if(!L)return;const r=wrap.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.78-r.top)/(r.height+innerHeight*.18)));
+      const len=L*p;prog.style.strokeDashoffset=String(L-len);
+      const pt=path.getPointAtLength(len);head.setAttribute('cx',pt.x);head.setAttribute('cy',pt.y);head.style.opacity=p>0&&p<1?1:p>=1?.0:0;
+      items.forEach((li,k)=>li.classList.toggle('reached',len>=at[k]-2));}
+    let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;move();});},{passive:true});
+    let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(build,120);});
     (document.fonts&&document.fonts.ready||Promise.resolve()).then(build);build();
   })();
   document.getElementById('totop').addEventListener('click',()=>{
