@@ -330,7 +330,7 @@
     f.tick=dt=>{clock+=dt;
       if(intro){intro.t+=dt;const t=intro.t,C=intro.C;
         if(intro.step===0&&t>.15){intro.step=1;f.pull=.12;for(let i=0;i<f.n;i++){const a=Math.random()*6.28,R=Math.random()*18;f.tx[i]=C.x+Math.cos(a)*R;f.ty[i]=C.y+Math.sin(a)*R;f.ta[i]=.8;}}
-        else if(intro.step===1&&t>.75){intro.step=2;f.pull=.045;const D=Math.hypot(f.W,f.H)*.75;for(let i=0;i<f.n;i++){const a=Math.random()*6.28,R=D*(.55+Math.random()*.5);f.tx[i]=C.x+Math.cos(a)*R;f.ty[i]=C.y+Math.sin(a)*R;}}
+        else if(intro.step===1&&t>.75){intro.step=2;f.pull=.045;const D=Math.hypot(f.W,f.H)*.8;for(let i=0;i<f.n;i++){const a=Math.random()*6.28,R=D*Math.pow(Math.random(),.75);f.tx[i]=C.x+Math.cos(a)*R;f.ty[i]=C.y+Math.sin(a)*R;}}
         else if(intro.step===2&&t>1.6){intro.step=3;
           for(let i=0;i<SKY;i++){f.tx[i]=Math.random()*f.W;f.ty[i]=Math.random()*f.H;f.x[i]=f.tx[i];f.y[i]=f.ty[i];f.a[i]=0;f.ta[i]=taSave[i];}
           finishIntro(false);for(let i=SKY;i<f.n;i++){f.x[i]=f.tx[i];f.y[i]=f.ty[i];f.a[i]=0;f.ta[i]=taSave[i];}f.pull=.06;}}
